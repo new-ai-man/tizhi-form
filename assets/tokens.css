@@ -1,0 +1,260 @@
+/* ============================================================
+   法律 / 公文类设计 token · v0.2
+   依据：GB/T 9704-2012《党政机关公文格式》的版式逻辑
+   原则：只改配色、字体、密度，不改结构；不自创组件
+   用法：整份拷进项目，<link rel="stylesheet" href="tokens.css">
+
+   v0.2 改了什么：
+   - 墨阶从冷灰改暖灰，与纸底同色系，不再冷暖打架
+   - 主红从 #C00000 降到 #B31B1B，去荧光感，仍属公文红
+   - 淡墨提亮到 4.6:1，过可读线
+   - 引用底从粉红改为暖灰 + 红左线，不再发脏
+   - 增加字号对比与标签层，页面才有层次
+   ============================================================ */
+
+:root {
+  /* ── 颜色 ──────────────────────────────────────────────
+     暖墨 + 一个红。所有灰都带一点暖调，跟纸底同族 */
+  --gw-red:      #B31B1B;  /* 公文红：红头、印章位、强调 */
+  --gw-red-deep: #8C1113;  /* 按下 / hover */
+  --gw-red-soft: #FBF0EF;  /* 极浅红：选中、提示底 */
+  --ink-900:     #1C1917;  /* 正文。暖近黑，不用 #000 */
+  --ink-700:     #3A342E;  /* 次级标题 */
+  --ink-500:     #5E574E;  /* 辅助文字 */
+  --ink-300:     #7C746A;  /* 页码、注释。4.6:1，过可读线 */
+  --rule:        #E2DCD1;  /* 分割线：暖灰 */
+  --rule-strong: #C4BBAC;  /* 需要稍硬的线时用 */
+  --paper:       #FFFFFF;
+  --page:        #F5F2EC;  /* 纸外底色，比纸面低一档 */
+  --mark:        #F6EDD6;  /* 高亮底 */
+  --quote-soft:  #F8F5EF;  /* 引用底：暖灰，不用粉红 */
+
+  /* ── 字体 ────────────────────────────────────────────── */
+  --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans:  "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-kai:   "Kaiti SC", "STKaiti", "KaiTi", "Source Han Serif SC", serif;
+
+  /* ── 字号 ──────────────────────────────────────────────
+     页面级才用 display；公文纸内照印刷字号换算 */
+  --fs-display: 2.75rem;    /* 44px 页面主标题 */
+  --fs-h1:      1.75rem;    /* 28px 文头 */
+  --fs-h2:      1.3125rem;  /* 21px 一级标题 */
+  --fs-h3:      1.0625rem;  /* 17px 二级标题 */
+  --fs-body:    1.0625rem;  /* 17px 网页正文 */
+  --fs-small:   0.875rem;   /* 14px 注释 */
+  --fs-caption: 0.75rem;    /* 12px 来源、页码 */
+  --fs-label:   0.6875rem;  /* 11px 标签，配大写字距 */
+
+  /* 公文纸模式：GB/T 9704 印刷尺寸换算到 96dpi
+     3号 = 16pt ≈ 21.3px；2号 = 22pt ≈ 29.3px */
+  --fs-doc-body:  21px;
+  --fs-doc-title: 29px;
+
+  --lh-tight: 1.28;
+  --lh-title: 1.5;
+  --lh-body:  1.95;   /* 中文正文行距必须松，这是「不局促」的唯一来源 */
+  --ls-body:  0.02em; /* 宋体加一点字距更透气 */
+  --ls-label: 0.16em; /* 标签大写间距 */
+  --ls-title: 0.01em;
+
+  /* ── 间距（4px 基数） ────────────────────────────────── */
+  --sp-1: 4px;  --sp-2: 8px;   --sp-3: 12px;  --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px;  --sp-7: 48px;  --sp-8: 64px;
+  --sp-9: 96px; --sp-10: 128px;
+
+  /* ── 版式 ────────────────────────────────────────────── */
+  --measure:     32em;   /* 网页正文 ≈ 每行 32 字 */
+  --measure-doc: 28em;   /* 公文纸：每行 28 字 */
+  --sheet-w:     794px;  /* A4 @96dpi */
+  --page-max:    1120px;
+  --radius:      2px;    /* 公文元素，再大就不像公文 */
+  --radius-ui:   4px;    /* 界面元素，只增 2px，不圆润 */
+  --hairline:    1px solid var(--rule);
+  --shadow-sheet: 0 1px 2px rgba(28, 25, 23, .04), 0 18px 40px -12px rgba(28, 25, 23, .12);
+  --shadow-lift:  0 2px 4px rgba(28, 25, 23, .04), 0 8px 20px -8px rgba(28, 25, 23, .14);
+}
+
+/* ============================================================
+   语义类：直接用，不要另造
+   ============================================================ */
+
+.gw-page { background: var(--page); color: var(--ink-900); font-family: var(--font-serif); }
+.gw-main { max-width: var(--page-max); margin: 0 auto; padding: var(--sp-8) var(--sp-5); }
+
+/* 纸面：A4 @96dpi，版心 156×225mm
+   210mm = 794px，左 28mm = 106px，右 26mm = 98px → 版心 590px */
+.gw-doc {
+  background: var(--paper);
+  width: 100%;
+  max-width: var(--sheet-w);
+  margin: 0 auto;
+  padding: 106px 98px;
+  box-shadow: var(--shadow-sheet);
+}
+
+/* 版头：发文机关标志 + 红色分隔线 */
+.gw-redhead {
+  color: var(--gw-red);
+  font-family: var(--font-serif);
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-align: center;
+  line-height: var(--lh-tight);
+}
+.gw-redline { border: 0; border-top: 2px solid var(--gw-red); margin: var(--sp-4) 0 0; }
+.gw-docno {
+  margin: var(--sp-5) 0 0;
+  font-size: var(--fs-small);
+  color: var(--ink-500);
+  text-align: center;
+  font-variant-numeric: lining-nums;
+}
+
+/* 标题层级 */
+.gw-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-doc-title);
+  font-weight: 700;
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-title);
+  text-align: center;
+  margin: var(--sp-7) 0 var(--sp-6);
+}
+.gw-h2 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: var(--lh-title);
+  margin: var(--sp-6) 0 var(--sp-3);
+}
+.gw-h3 {
+  font-family: var(--font-kai);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: var(--lh-title);
+  margin: var(--sp-5) 0 var(--sp-2);
+}
+
+/* 正文：首行缩进两字，行距松。公文纸模式用 3 号字 */
+.gw-p {
+  font-size: var(--fs-doc-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+  text-indent: 2em;
+  margin: 0 0 var(--sp-3);
+  max-width: var(--measure-doc);
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+/* 网页正文：非公文纸场景用 17px */
+.gw-prose {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+  margin: 0 0 var(--sp-3);
+  max-width: var(--measure);
+}
+
+/* 条款段：序数顶格，回行也顶格（公文层次序数的通行排法） */
+.gw-clause {
+  font-size: var(--fs-doc-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+  margin: 0 0 var(--sp-3);
+  max-width: var(--measure-doc);
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+.gw-clause b { font-weight: 700; }
+
+/* 落款 + 印章位：印章盖在落款上，位置相对落款 */
+.gw-sign-area { position: relative; margin: var(--sp-8) 0 0; padding-right: 48px; }
+.gw-sign {
+  text-align: right;
+  font-size: var(--fs-doc-body);
+  line-height: var(--lh-body);
+  padding-right: var(--sp-5);
+}
+/* 印章位：不画图，只留位置，标明用途。文字放圆底，避开落款行 */
+.gw-seal {
+  position: absolute;
+  right: 0;
+  top: -34px;
+  width: 132px; height: 132px;
+  border: 1px dashed rgba(179, 27, 27, .42);
+  border-radius: 50%;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 12px;
+  color: rgba(179, 27, 27, .55);
+  font-size: var(--fs-caption);
+  letter-spacing: .12em;
+  pointer-events: none;
+}
+
+/* 法条引用：红左线 + 暖底。不用粉底，粉底发脏 */
+.gw-quote {
+  border-left: 2px solid var(--gw-red);
+  background: var(--quote-soft);
+  padding: var(--sp-4) var(--sp-5);
+  margin: var(--sp-5) 0;
+  font-size: var(--fs-small);
+  line-height: 1.9;
+  color: var(--ink-700);
+}
+.gw-quote cite {
+  display: block;
+  margin-top: var(--sp-2);
+  color: var(--ink-300);
+  font-style: normal;
+  font-size: var(--fs-caption);
+  letter-spacing: .04em;
+}
+
+/* 表格：只有横线，表头一条实线 */
+.gw-table { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-size: var(--fs-small); }
+.gw-table th, .gw-table td { padding: var(--sp-3) var(--sp-4); border-bottom: var(--hairline); text-align: left; }
+.gw-table thead th {
+  border-bottom: 1px solid var(--rule-strong);
+  font-weight: 600; color: var(--ink-900);
+  font-size: var(--fs-caption); letter-spacing: .08em;
+}
+.gw-table tbody tr:last-child td { border-bottom: none; }
+.gw-table td { color: var(--ink-700); font-variant-numeric: tabular-nums; }
+
+/* 按钮：主红 / 次描边。只两种，不做第三种 */
+.gw-btn {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1;
+  padding: 12px var(--sp-5);
+  border: 1px solid var(--gw-red);
+  border-radius: var(--radius-ui);
+  background: var(--gw-red);
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: .03em;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+.gw-btn:hover  { background: var(--gw-red-deep); border-color: var(--gw-red-deep); }
+.gw-btn:active { transform: translateY(1px); }
+.gw-btn:focus-visible { outline: 2px solid var(--gw-red); outline-offset: 2px; }
+.gw-btn--ghost { background: transparent; color: var(--gw-red); }
+.gw-btn--ghost:hover { background: var(--gw-red-soft); }
+
+/* 标签：小字 + 大字距，界面层次的底 */
+.gw-label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
+  color: var(--ink-300);
+  text-transform: uppercase;
+}
+
+/* 页脚 / 来源 */
+.gw-note { font-family: var(--font-sans); font-size: var(--fs-caption); color: var(--ink-300); letter-spacing: .04em; }
