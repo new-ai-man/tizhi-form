@@ -3,68 +3,193 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>tizhi-form</title>
+<title>体制内处境单</title>
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="page">
+<div class="app">
 
-  <header class="top">
-    <span class="top-name">tizhi-form</span>
-    <nav class="top-nav">
-      <a href="#what">是什么</a>
-      <a href="#how">怎么用</a>
-      <a href="#notes">说明</a>
+  <header class="topbar">
+    <div class="brand">
+      <span class="seal" aria-hidden="true">处</span>
+      <h1>体制内处境单</h1>
+    </div>
+    <nav class="top-actions" aria-label="全局操作">
+      <button type="button" class="link-btn" id="btnSettings">设置</button>
+      <button type="button" class="link-btn" id="btnHistory">历史 <span class="count" id="histCount">0</span></button>
     </nav>
   </header>
 
-  <main>
-    <section class="hero">
-      <p class="kicker">这页要解决的事</p>
-      <h1>一句话说清楚它是干什么的</h1>
-      <p class="lede">
-        第二行补一句具体的：给谁用、替代了什么、凭什么。
-        两行以内说完，写不完说明想法还没想清楚。
-      </p>
+  <main class="grid">
+
+    <section class="card form-card" aria-label="填写情况">
+      <form id="caseForm" novalidate>
+        <div class="row2">
+          <fieldset class="field">
+            <legend class="lbl">单位性质</legend>
+            <div class="seg">
+              <label class="opt"><input type="radio" name="org" value="机关" checked><span>机关</span></label>
+              <label class="opt"><input type="radio" name="org" value="事业单位"><span>事业单位</span></label>
+              <label class="opt"><input type="radio" name="org" value="国企"><span>国企</span></label>
+              <label class="opt"><input type="radio" name="org" value="其他"><span>其他</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend class="lbl">入职时长</legend>
+            <div class="seg">
+              <label class="opt"><input type="radio" name="tenure" value="不满 1 年" checked><span>不满 1 年</span></label>
+              <label class="opt"><input type="radio" name="tenure" value="1–3 年"><span>1–3 年</span></label>
+              <label class="opt"><input type="radio" name="tenure" value="3 年以上"><span>3 年以上</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <fieldset class="field">
+          <legend class="lbl">遇到哪类事</legend>
+          <div class="seg">
+            <label class="opt"><input type="radio" name="category" value="和领导相处" checked><span>和领导</span></label>
+            <label class="opt"><input type="radio" name="category" value="和同事相处"><span>和同事</span></label>
+            <label class="opt"><input type="radio" name="category" value="做事办事"><span>做事办事</span></label>
+            <label class="opt"><input type="radio" name="category" value="自我保护"><span>自我保护</span></label>
+            <label class="opt"><input type="radio" name="category" value="成长晋升"><span>成长晋升</span></label>
+            <label class="opt"><input type="radio" name="category" value="心态调适"><span>心态调适</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label class="lbl" for="story">对方原话或经过 <em>必填</em></label>
+          <textarea id="story" name="story" class="box area" rows="4" maxlength="2000"
+            placeholder="例：周五快下班，科长说「这个材料你周末加个班弄出来，明天上午要」。可这活本来是隔壁科小李的，我只是被拉来帮过一次忙。"></textarea>
+          <p class="hint" id="storyHint">尽量写原话，越接近越好。</p>
+          <p class="field-error" id="storyError" role="alert" hidden>先把对方原话或经过写两句。</p>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="position">你的位置</label>
+          <input id="position" name="position" class="box" type="text" maxlength="120"
+            placeholder="例：办公室新人，入职 3 个月，对方是分管副科长">
+        </div>
+
+        <div class="row2">
+          <fieldset class="field">
+            <legend class="lbl">你最想拿到</legend>
+            <div class="seg two">
+              <label class="opt"><input type="radio" name="goal" value="拿个主意" checked><span>拿个主意</span></label>
+              <label class="opt"><input type="radio" name="goal" value="要套话术"><span>要套话术</span></label>
+              <label class="opt"><input type="radio" name="goal" value="看看局"><span>看看局</span></label>
+              <label class="opt"><input type="radio" name="goal" value="理顺心态"><span>理顺心态</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend class="lbl">紧急程度</legend>
+            <div class="seg">
+              <label class="opt"><input type="radio" name="urgency" value="今天内要回"><span>今天内要回</span></label>
+              <label class="opt"><input type="radio" name="urgency" value="这两天" checked><span>这两天</span></label>
+              <label class="opt"><input type="radio" name="urgency" value="不急"><span>不急</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="form-foot">
+          <button type="submit" class="btn-primary" id="btnGenerate">生成处境单</button>
+          <button type="button" class="link-btn" id="btnClear">清空</button>
+        </div>
+      </form>
     </section>
 
-    <section class="sec" id="what">
-      <div class="sec-no"><span>01</span></div>
-      <div class="sec-body">
-        <h2>是什么</h2>
-        <p>用普通段落写，不要一上来就堆卡片。文字能说清的地方不用图画。</p>
-        <p>第二段承接，给出一个具体场景或数字。</p>
+    <section class="card result-card" aria-label="处境单和回答">
+      <header class="rhead">
+        <div class="rtitle">
+          <h2>给 AI 的处境单</h2>
+          <span class="status" id="statusText">未生成</span>
+        </div>
+        <div class="acts">
+          <button type="button" class="btn-outline" id="btnCopy" disabled>复制给 AI</button>
+        </div>
+      </header>
+
+      <div class="result-body" id="resultBody">
+        <div class="empty" id="emptyState">
+          <p class="empty-title">先把左边填清楚</p>
+          <p>填完点「生成处境单」，回答会直接出现在这里。</p>
+          <p>也可以点「复制给 AI」，把处境单贴到装了 tizhi-skill 的对话里问。</p>
+        </div>
+
+        <article class="sheet" id="sheet" hidden>
+          <dl class="kv">
+            <dt>基本情况</dt>
+            <dd id="sheetBasic"></dd>
+            <dt>事情经过</dt>
+            <dd id="sheetStory" class="story-text"></dd>
+            <dt>归类</dt>
+            <dd><span class="tags" id="sheetTags"></span></dd>
+          </dl>
+        </article>
+
+        <section class="answer" id="answerSection" hidden>
+          <div class="answer-head">
+            <h3>回答</h3>
+            <span class="status" id="answerStatus"></span>
+          </div>
+          <div class="callout" id="answerCallout" hidden></div>
+          <div class="answer-body" id="answerBody"></div>
+        </section>
       </div>
+
+      <footer class="rfoot">
+        <span id="footInfo">记录只存在本机浏览器</span>
+        <span>最近 20 条</span>
+      </footer>
     </section>
 
-    <section class="sec" id="how">
-      <div class="sec-no"><span>02</span></div>
-      <div class="sec-body">
-        <h2>怎么用</h2>
-        <ol class="steps">
-          <li><span class="step-k">第一步</span>写清动作和预期结果。</li>
-          <li><span class="step-k">第二步</span>写清动作和预期结果。</li>
-          <li><span class="step-k">第三步</span>写清动作和预期结果。</li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="sec" id="notes">
-      <div class="sec-no"><span>03</span></div>
-      <div class="sec-body">
-        <h2>说明</h2>
-        <blockquote class="quote">引用或提示放在这里，暖灰底一条红线，不要用粉红。</blockquote>
-        <p>收尾一段，给出下一步行动。</p>
-      </div>
-    </section>
   </main>
-
-  <footer class="foot">
-    <span>tizhi-form</span>
-    <span>2026-12-28</span>
-  </footer>
-
 </div>
+
+<dialog id="settingsDialog" class="dialog">
+  <form id="settingsForm" novalidate>
+    <header class="dlg-head">
+      <h2>模型设置</h2>
+      <button type="button" class="link-btn" data-close="settingsDialog">关闭</button>
+    </header>
+    <p class="dlg-note">填一个 OpenAI 兼容接口，页面内直接生成回答。配置只存在本机浏览器，不会上传到别处。</p>
+    <div class="field">
+      <label class="lbl" for="setBase">接口地址</label>
+      <input id="setBase" class="box" type="url" placeholder="https://api.openai.com/v1" autocomplete="off">
+      <p class="hint">到 /v1 为止，页面会自己接 /chat/completions。</p>
+    </div>
+    <div class="field">
+      <label class="lbl" for="setModel">模型</label>
+      <input id="setModel" class="box" type="text" placeholder="例如 deepseek-chat" autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="lbl" for="setKey">API Key</label>
+      <input id="setKey" class="box" type="password" placeholder="sk-…（本机接口可留空）" autocomplete="off">
+    </div>
+    <p class="field-error" id="settingsError" role="alert" hidden></p>
+    <div class="dlg-foot">
+      <button type="submit" class="btn-primary">保存设置</button>
+      <button type="button" class="link-btn" id="btnSettingsClear">清空设置</button>
+      <button type="button" class="link-btn" data-close="settingsDialog">取消</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="historyDialog" class="dialog">
+  <div class="dlg-head">
+    <h2>历史记录</h2>
+    <button type="button" class="link-btn" data-close="historyDialog">关闭</button>
+  </div>
+  <ul class="hist-list" id="histList"></ul>
+  <p class="empty-line" id="histEmpty" hidden>还没有记录。</p>
+  <div class="dlg-foot">
+    <button type="button" class="link-btn" id="btnHistoryClear">清空历史</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/knowledge.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
